@@ -1,38 +1,120 @@
-<!doctype html><html lang="en"><head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9577M9WPJ9"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9577M9WPJ9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9577M9WPJ9');
+  </script>
 
-  gtag('config', 'G-9577M9WPJ9');
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>What Does a 4.5:1 Contrast Ratio Mean? | WCAG Guide</title>
+  <meta name="description" content="Learn what a 4.5:1 contrast ratio means, which WCAG AA and AAA text requirements apply, and how to check foreground and background colors.">
+  <link rel="canonical" href="https://brandymd.github.io/guides/wcag-contrast-ratio/">
+  <link rel="stylesheet" href="/styles.css">
+  <meta property="og:title" content="What Does a 4.5:1 Contrast Ratio Mean?">
+  <meta property="og:description" content="A plain-English guide to WCAG contrast ratios, text size requirements, and checking color combinations.">
+  <meta property="og:type" content="article">
+</head>
+<body>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/">Android Apps &amp; Digital Tools</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="/#apps">Apps</a>
+      <a href="/#guides">Guides</a>
+      <a href="/contrast-checker/">Contrast Checker</a>
+    </nav>
+  </div>
+</header>
 
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What Does a 4.5:1 Contrast Ratio Mean?</title>
-<meta name="description" content="Understand the 4.5:1 WCAG contrast ratio, when it applies, and how to check text and background colors.">
-<link rel="canonical" href="https://brandymd.github.io/guides/wcag-contrast-ratio/"><link rel="stylesheet" href="/styles.css">
-</head><body><header class="nav"><div class="container nav-inner">
-<a class="brand" href="/">Android Apps &amp; Digital Tools</a>
-<nav class="nav-links" aria-label="Main navigation">
-<a href="/#apps">Apps</a><a href="/#guides">Guides</a><a href="/contrast-checker/">Contrast Checker</a>
-</nav></div></header><main><article class="article container">
-<div class="breadcrumbs"><a href="/">Home</a> / Guides</div>
-<div class="eyebrow">Accessibility guide</div><h1>What does a 4.5:1 contrast ratio mean?</h1>
-<p class="lede">A contrast ratio compares the relative brightness of two colors. For normal-sized text, WCAG 2.1 Level AA commonly uses a minimum contrast ratio of 4.5:1.</p>
-<h2>Common text thresholds</h2>
-<ul><li><strong>AA normal text:</strong> 4.5:1</li><li><strong>AA large text:</strong> 3:1</li>
-<li><strong>AAA normal text:</strong> 7:1</li><li><strong>AAA large text:</strong> 4.5:1</li></ul>
-<h2>What that means in practice</h2><p>If a foreground text color and its background produce a ratio below the applicable threshold, change one or both colors until the combination passes. Do not judge readability by appearance alone.</p>
-<div class="callout">Contrast is only one part of accessibility, but it is an easy thing to test before shipping a page, app screen, graphic or component.</div>
-<p><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.a11y.contrastchecker">Check a color pair on Android</a></p>
-<div class="related"><h2>Related guides</h2><ul>
-<li><a href="/guides/aa-vs-aaa-contrast/">AA vs AAA Contrast Explained</a></li>
-<li><a href="/guides/check-website-colors-for-accessibility/">How to Check Website Colors for Accessibility</a></li>
-</ul></div>
-</article></main><footer class="footer"><div class="container">
-<strong>Android Apps &amp; Digital Tools</strong><br>
-<span>Practical Android utilities and simple digital tools by Brandy Disher.</span>
-</div></footer>
-</body></html>
+<main>
+  <article class="article container">
+    <div class="breadcrumbs"><a href="/">Home</a> / <a href="/#guides">Guides</a> / Contrast ratio</div>
+    <div class="eyebrow">Accessibility guide</div>
+    <h1>What does a 4.5:1 contrast ratio mean?</h1>
+    <p class="lede">A 4.5:1 contrast ratio means the lighter color has 4.5 times the relative luminance of the darker color. It is the minimum WCAG 2.1 Level AA contrast ratio for most normal-sized text.</p>
+
+    <p>When you put text on a background, the two colors need enough visual contrast for people to read the text. A contrast ratio gives you a measurable way to check that difference instead of relying on whether a color combination simply looks readable on your screen.</p>
+
+    <div class="callout">
+      <strong>Quick answer:</strong> For WCAG 2.1 Level AA, normal text needs at least <strong>4.5:1</strong>. Large text needs at least <strong>3:1</strong>.
+    </div>
+
+    <h2>What do the numbers in 4.5:1 represent?</h2>
+    <p>The ratio compares the relative luminance of two colors: the text (foreground) and the background behind it. The higher-luminance color is compared with the lower-luminance color using the WCAG contrast formula.</p>
+    <p>A ratio of 4.5:1 does not mean the text is 4.5 times larger, brighter to your eyes, or more opaque. It is a calculated comparison of the two colors' relative luminance.</p>
+    <ul>
+      <li><strong>1:1</strong> means the colors have the same relative luminance, so there is no luminance contrast.</li>
+      <li><strong>4.5:1</strong> is the minimum AA ratio for normal-sized text.</li>
+      <li><strong>7:1</strong> is the minimum AAA ratio for normal-sized text.</li>
+      <li><strong>21:1</strong> is the maximum contrast ratio, reached by black and white.</li>
+    </ul>
+
+    <h2>WCAG contrast ratio requirements</h2>
+    <p>The required ratio depends on text size and the conformance level you are targeting.</p>
+    <div class="card">
+      <h3>WCAG 2.1 contrast thresholds</h3>
+      <ul>
+        <li><strong>AA — normal text:</strong> at least 4.5:1</li>
+        <li><strong>AA — large text:</strong> at least 3:1</li>
+        <li><strong>AAA — normal text:</strong> at least 7:1</li>
+        <li><strong>AAA — large text:</strong> at least 4.5:1</li>
+      </ul>
+      <p class="small">These are the minimum contrast ratios for text under WCAG Success Criterion 1.4.3 (AA) and 1.4.6 (AAA).</p>
+    </div>
+
+    <h2>What counts as large text?</h2>
+    <p>For WCAG contrast requirements, large-scale text is at least 18 point (typically 24 CSS pixels) at regular weight, or at least 14 point (typically about 18.67 CSS pixels) when bold. Text that does not meet one of those size and weight definitions is treated as normal text.</p>
+    <p>That distinction matters because large text can use the lower 3:1 AA threshold. Making text slightly bigger does not automatically qualify it as large text; it must meet the specified size and weight.</p>
+
+    <h2>Why does normal text need 4.5:1?</h2>
+    <p>Small text is harder to distinguish when its color is too similar to the background. A higher contrast ratio helps make text more perceivable for people with low vision or color-vision deficiencies, and can also make content easier to read in challenging lighting or on lower-quality displays.</p>
+    <p>For example, pale gray text on a white background may look elegant on one monitor but become difficult to read on another. Checking the ratio helps catch combinations that appearance alone can miss.</p>
+
+    <h2>How to check a text and background color</h2>
+    <ol>
+      <li>Identify the exact foreground color used for the text.</li>
+      <li>Identify the background color directly behind that text.</li>
+      <li>Enter both color values into a contrast checker, usually as HEX codes such as <code>#222222</code> and <code>#FFFFFF</code>.</li>
+      <li>Compare the result with the correct WCAG threshold for the text size and conformance level.</li>
+      <li>If the pair fails, adjust the foreground, the background, or both, then test again.</li>
+    </ol>
+    <p>Check the actual colors in the design or interface. A color sampled from a screenshot can help identify a value, but make sure it represents the intended solid color and not a shadow, gradient, transparency effect, or compressed image artifact.</p>
+
+    <p><a class="btn primary" href="/contrast-checker/">Use the Contrast Checker</a></p>
+
+    <h2>What if a color combination fails?</h2>
+    <p>You usually do not need to redesign the entire page. Try darkening the text, lightening the background, or choosing a more contrasting color. Recheck the pair after each change. If the design uses text over an image, consider adding a solid or sufficiently opaque background behind the text so the contrast remains dependable.</p>
+    <div class="callout">
+      <strong>Practical tip:</strong> Do not test only the main paragraph text. Check links, button labels, form instructions, placeholder text, navigation, captions, and other meaningful text in the interface.
+    </div>
+
+    <h2>Does passing a contrast check mean a design is accessible?</h2>
+    <p>No. Color contrast is one part of accessibility, not a complete accessibility test. A page can pass its text contrast checks and still have problems with keyboard navigation, focus indicators, headings, alternative text, form labels, or screen-reader support.</p>
+    <p>Also, color should not be the only way information is communicated. For example, do not rely on red and green alone to distinguish success from error; include text, icons, or another clear visual cue.</p>
+
+    <h2>Related color and accessibility guides</h2>
+    <ul>
+      <li><a href="/guides/accessible-text-colors/">How to choose accessible text colors</a></li>
+      <li><a href="/guides/extract-hex-code-from-screenshot/">How to extract a hex code from a screenshot</a></li>
+      <li><a href="/guides/find-hex-code-from-image/">How to find a hex code from an image</a></li>
+    </ul>
+
+    <h2>Reference</h2>
+    <p>For the formal requirements and calculation method, see the <a href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" target="_blank" rel="noopener noreferrer">W3C explanation of WCAG 2.1 Contrast (Minimum)</a>.</p>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <strong>Android Apps &amp; Digital Tools</strong><br>
+    <span>Practical Android utilities and simple digital tools by Brandy Disher.</span>
+  </div>
+</footer>
+</body>
+</html>
