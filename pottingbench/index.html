@@ -46,4 +46,18 @@
 <footer class="footer"><div class="container">
 <strong>Android Apps &amp; Digital Tools</strong><br>
 <span>Practical Android utilities and simple digital tools by Brandy Disher.</span>
-</div></footer></body></html>
+</div></footer><script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('a[href*="play.google.com/store/apps/details?id=com.brandydisher.pottingbench"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (typeof gtag === 'function') {
+        gtag('event', 'pottingbench_store_click', {
+          page_path: window.location.pathname,
+          link_text: link.textContent.trim()
+        });
+      }
+    });
+  });
+});
+</script>
+</body></html>
