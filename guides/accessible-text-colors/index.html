@@ -21,24 +21,38 @@
 <a class="brand" href="/">Android Apps &amp; Digital Tools</a>
 <nav class="nav-links" aria-label="Main navigation">
 <a href="/#apps">Apps</a><a href="/#guides">Guides</a><a href="/contrast-checker/">Contrast Checker</a>
-</nav></div></header><main><article class="article container">
-<div class="breadcrumbs"><a href="/">Home</a> / Guides</div>
-<div class="eyebrow">Accessibility guide</div><h1>How to choose accessible text colors</h1>
-<p class="lede">Start with your intended foreground and background colors, check their contrast ratio, then adjust the combination instead of relying on what looks readable on your own screen.</p>
-<h2>A practical workflow</h2><ol>
-<li>Choose the actual text and background colors you plan to use.</li>
-<li>Enter or sample both colors in a contrast checker.</li>
-<li>Check the ratio against the WCAG level and text size you are targeting.</li>
-<li>If it fails, adjust the foreground, background or both.</li>
-<li>Recheck the final colors after design changes.</li></ol>
-<h2>When working from screenshots</h2><p>If you are recreating a palette from a screenshot, sample the colors first, then run the sampled values through a contrast check. That keeps “color inspiration” separate from “is this readable?”</p>
-<p><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.a11y.contrastchecker">Sample and check colors on Android</a></p>
-<div class="related"><h2>Related guides</h2><ul>
-<li><a href="/guides/aa-vs-aaa-contrast/">AA vs AAA Contrast Explained</a></li>
-<li><a href="/guides/check-website-colors-for-accessibility/">How to Check Website Colors for Accessibility</a></li>
-</ul></div>
+</nav></div></header><main>
+<article class="article container">
+<div class="breadcrumbs"><a href="/">Home</a> / <a href="/#guides">Guides</a> / Accessible text colors</div>
+<div class="eyebrow">Accessibility guide</div><h1>How to Choose Accessible Text Colors</h1>
+<p class="lede">Choosing a readable text color is not just a matter of taste. The foreground and background need enough measured contrast, and the combination needs to work in the actual places people will read and interact with your interface.</p>
+<p>A color pair can look clear on your own monitor and still be difficult for someone else to read. Screen brightness, ambient light, display quality, vision differences and text size all affect the experience. Use the WCAG contrast calculation as a repeatable check rather than relying on appearance alone.</p>
+<h2>Start with the job the text needs to do</h2>
+<p>Before choosing a color, identify where it will appear. Body copy, a large page heading, a button label, a form hint and a disabled control do not all play the same role. Check the actual foreground and background combination for each important text style, including variations such as hover, focus, error and selected states.</p>
+<h2>Know the basic WCAG AA targets</h2>
+<ul><li><strong>Normal text:</strong> at least 4.5:1 contrast for WCAG AA.</li><li><strong>Large text:</strong> at least 3:1. WCAG defines large text as at least 18 point regular or 14 point bold.</li><li><strong>AAA:</strong> the targets are higher: 7:1 for normal text and 4.5:1 for large text.</li></ul>
+<p>These are text contrast thresholds. Some non-text interface components, such as meaningful boundaries and states of controls, have separate requirements. A passing text ratio does not automatically mean every part of a component is accessible.</p>
+<h2>A practical process for choosing a color pair</h2>
+<ol>
+<li><strong>Choose the background first.</strong> Decide whether the surface is light, dark, tinted or an image. Large background areas strongly influence the overall feel of the page.</li>
+<li><strong>Select a text color with enough separation.</strong> Start with a dark neutral on a light surface or a light neutral on a dark surface. Add brand colors only after checking them.</li>
+<li><strong>Calculate the ratio.</strong> Enter both HEX values into a contrast checker. Make sure the foreground and background are assigned correctly, even though the ratio itself is calculated from the lighter and darker luminance.</li>
+<li><strong>Adjust one color at a time.</strong> If the pair fails, darken the text on a light background or lighten it on a dark background. You can also change the surface color.</li>
+<li><strong>Check the final design context.</strong> Test the actual font size, weight, background and states that will ship. Do not approve a pair based on a temporary mockup color.</li></ol>
+<h2>Example: a gray that looks readable but fails</h2>
+<p>Medium gray text on white can look comfortable on a bright display, but appearance is not a reliable pass/fail test. For example, <code>#888888</code> on <code>#FFFFFF</code> has approximately 3.54:1 contrast, which falls short of the 4.5:1 AA requirement for normal text. A darker gray such as <code>#767676</code> on white reaches approximately 4.54:1.</p>
+<p>This illustrates why small changes matter. If your brand gray is close to the threshold, test the exact HEX value rather than rounding or assuming a similar-looking shade will behave the same way.</p>
+<h2>What to do when your brand color fails</h2>
+<p>You do not necessarily need to abandon the brand color. Consider using it for a decorative accent, a large graphic area, or a non-text element where its role allows it. For text, create a darker or lighter accessible variant. You can also place the brand color on a different surface so the pair reaches the required ratio.</p>
+<p>Keep the intended role clear: a bright accent may work well for a small icon on a dark surface but fail as a paragraph color on white. Build a small set of approved text and surface combinations instead of expecting one color to work everywhere.</p>
+<h2>Do not communicate meaning through color alone</h2>
+<p>Contrast is only one part of readable design. A red error message should also say what went wrong; a selected tab should have a label or another visible state cue; and links should be identifiable without requiring users to distinguish a subtle hue change. Pair color with text, icons, underlines, patterns or clear state indicators where appropriate.</p>
+<h2>Use sampled colors carefully</h2>
+<p>If you are matching a color from a screenshot or photograph, sample the pixel first, then test the sampled HEX value against the intended background. Image extraction tells you what color is present in that pixel. It does not tell you whether that color is accessible.</p>
+<div class="callout"><strong>Try the workflow:</strong> <a href="/contrast-checker/web/">Open Contrast Checker online</a> to enter or sample two colors and review their contrast result. You can also <a href="/guides/wcag-contrast-ratio/">read how contrast ratios work</a>.</div>
+<div class="related"><h2>Related guides</h2><ul><li><a href="/guides/aa-vs-aaa-contrast/">AA vs AAA contrast explained</a></li><li><a href="/guides/check-website-colors-for-accessibility/">Audit website colors</a></li><li><a href="/guides/color-vision-deficiency-design/">Design for color vision differences</a></li></ul></div>
 </article></main><footer class="footer"><div class="container">
 <strong>Android Apps &amp; Digital Tools</strong><br>
 <span>Practical Android utilities and simple digital tools by Brandy Disher.</span>
-</div></footer>
+<nav class="footer-links" aria-label="Site information"><a href="/about/">About</a><a href="/privacy-policy/">Privacy Policy</a><a href="https://github.com/BrandyMD" target="_blank" rel="noopener noreferrer">Contact</a></nav></div></footer>
 </body></html>
