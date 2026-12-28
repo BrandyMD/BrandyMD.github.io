@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Try Contrast Checker Online | WCAG Contrast &amp; HEX Color Picker</title>
+  <meta name="description" content="Use Contrast Checker in your browser to sample HEX colors from images, generate palettes, check WCAG contrast, and back up saved palettes.">
+  <link rel="canonical" href="https://brandymd.github.io/contrast-checker/web/">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="web-app-page">
+  <div class="web-app-intro">
+    <a class="web-app-back" href="/contrast-checker/">← Contrast Checker overview</a>
+    <h1>Try Contrast Checker Online</h1>
+    <p>Upload an image to sample exact HEX colors, explore six-color palettes, remix combinations, and check text contrast against WCAG 2.1 thresholds.</p>
+    <p class="web-app-note"><strong>Your palettes are saved in this browser.</strong> Use Palette Tools → Backup All to move saved palettes to your Android phone or another computer. <a href="/guides/transfer-color-palettes/">See the transfer guide</a>.</p>
+    <div class="web-app-links"><a href="https://play.google.com/store/apps/details?id=com.a11y.contrastchecker" target="_blank" rel="noopener noreferrer">Get the Android app</a><a href="/guides/transfer-color-palettes/">Import and export palettes</a></div>
+  </div>
+
+  <div class="app-container">
+    <header>
+      <h1>Contrast Checker</h1>
+      <p class="subtitle">WCAG 2.1 Accessibility Tool</p>
+    </header>
+
+    <!-- SCREENSHOT UPLOADER, AUTO PALETTES & MANUAL SAMPLER -->
+    <section class="card upload-card">
+      <input type="file" id="image-upload" accept="image/*" style="display: none;">
+      <button type="button" class="btn btn-secondary" onclick="document.getElementById('image-upload').click()">
+        📸 Upload Screenshot to Sample Colors
+      </button>
+
+      <div id="canvas-container" class="canvas-container hidden">
+        <div class="sampling-target-toggle">
+          <span>Targeting: </span>
+          <button id="btn-target-text" class="btn-target active" onclick="setSampleTarget('text')">Text</button>
+          <button id="btn-target-bg" class="btn-target" onclick="setSampleTarget('bg')">Background</button>
+        </div>
+        <canvas id="screenshot-canvas"></canvas>
+        <p class="canvas-hint">Tap any pixel on the image to sample its color</p>
+
+
+      </div>
+    </section>
+
+
+
+    <!-- COLOR INPUTS & CONTROLS -->
+    <section class="card controls-card">
+      <div class="color-row">
+        <div class="color-picker-group">
+          <label for="text-color-picker">Text Color</label>
+          <div class="picker-wrapper" onclick="openColorModal('text')">
+            <div id="text-swatch" class="swatch-large" style="background-color: #007BFF"></div>
+            <input type="text" id="text-hex" value="#007BFF" maxlength="7" readonly>
+          </div>
+          <input type="color" id="text-color-picker" value="#007BFF" style="display: none;">
+        </div>
+
+        <button id="btn-swap" class="btn-icon" onclick="swapColors()" title="Swap Colors">⇄</button>
+
+        <div class="color-picker-group">
+          <label for="bg-color-picker">Background</label>
+          <div class="picker-wrapper" onclick="openColorModal('bg')">
+            <div id="bg-swatch" class="swatch-large" style="background-color: #FFFFFF"></div>
+            <input type="text" id="bg-hex" value="#FFFFFF" maxlength="7" readonly>
+          </div>
+          <input type="color" id="bg-color-picker" value="#FFFFFF" style="display: none;">
+        </div>
+      </div>
+    </section>
+
+    <!-- COLOR PICKER MODAL -->
+    <div id="color-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modal-title">Select Color</h3>
+          <button class="btn-close" onclick="closeColorModal()">&times;</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="designer-palette">
+            <label>Designer Palette</label>
+            <div class="preset-grid-large">
+              <div class="preset-item" onclick="setQuickColor('#000000')"><div class="swatch" style="background:#000000"></div><span>#000000</span></div>
+              <div class="preset-item" onclick="setQuickColor('#FFFFFF')"><div class="swatch" style="background:#FFFFFF"></div><span>#FFFFFF</span></div>
+              <div class="preset-item" onclick="setQuickColor('#1F2937')"><div class="swatch" style="background:#1F2937"></div><span>#1F2937</span></div>
+              <div class="preset-item" onclick="setQuickColor('#2563EB')"><div class="swatch" style="background:#2563EB"></div><span>#2563EB</span></div>
+              <div class="preset-item" onclick="setQuickColor('#10B981')"><div class="swatch" style="background:#10B981"></div><span>#10B981</span></div>
+              <div class="preset-item" onclick="setQuickColor('#F59E0B')"><div class="swatch" style="background:#F59E0B"></div><span>#F59E0B</span></div>
+              <div class="preset-item" onclick="setQuickColor('#EF4444')"><div class="swatch" style="background:#EF4444"></div><span>#EF4444</span></div>
+              <div class="preset-item" onclick="setQuickColor('#8B5CF6')"><div class="swatch" style="background:#8B5CF6"></div><span>#8B5CF6</span></div>
+              <div class="preset-item" onclick="setQuickColor('#EC4899')"><div class="swatch" style="background:#EC4899"></div><span>#EC4899</span></div>
+            </div>
+          </div>
+
+          <section id="screenshot-colors-section" class="designer-color-section hidden">
+            <div class="designer-color-heading">
+              <label>Screenshot Colors</label>
+              <span>Six colors extracted from your uploaded image.</span>
+            </div>
+            <div id="screenshot-colors-grid" class="designer-color-grid"></div>
+          </section>
+
+          <section class="designer-color-section">
+            <div class="designer-color-heading">
+              <label>My Designer Colors</label>
+              <span>Your saved colors stay on this device.</span>
+            </div>
+            <div id="personal-colors-grid" class="designer-color-grid"></div>
+            <p id="personal-colors-empty" class="designer-color-empty">Save colors here to build your own collection.</p>
+            <button type="button" class="btn btn-create-custom-palette" onclick="openCustomPaletteBuilder()">＋ Create Custom Palette</button>
+          </section>
+
+          <section id="recent-colors-section" class="designer-color-section hidden">
+            <div class="designer-color-heading">
+              <label>Recently Used</label>
+              <span>Your latest color selections.</span>
+            </div>
+            <div id="recent-colors-grid" class="designer-color-grid"></div>
+          </section>
+
+          <div class="custom-selection-row">
+            <label>Custom Color</label>
+            <div class="picker-wrapper">
+               <input type="color" id="modal-color-picker" oninput="onModalColorInput(this.value)">
+               <input type="text" id="modal-hex-input" maxlength="7" oninput="onModalColorInput(this.value)">
+            </div>
+          </div>
+          <button type="button" class="btn btn-save-current-color" onclick="addCurrentColorToDesignerPalette()">＋ Save Current Color to My Designer Colors</button>
+        </div>
+
+        <button class="btn btn-autofix" onclick="closeColorModal()" style="margin-top: 20px; width: 100%;">Done</button>
+      </div>
+    </div>
+
+    <!-- CUSTOM PALETTE BUILDER -->
+    <div id="custom-palette-modal" class="modal custom-palette-modal hidden" role="dialog" aria-modal="true" aria-labelledby="custom-palette-title">
+      <div class="modal-content custom-palette-content">
+        <div class="modal-header">
+          <div>
+            <h3 id="custom-palette-title">Create Custom Palette</h3>
+            <p class="custom-palette-intro">Choose colors from My Designer Colors and arrange them into a palette.</p>
+          </div>
+          <button type="button" class="btn-close" onclick="closeCustomPaletteBuilder()" aria-label="Close custom palette builder">&times;</button>
+        </div>
+        <label for="custom-palette-name">Palette Name</label>
+        <input id="custom-palette-name" class="custom-palette-name" type="text" maxlength="40" placeholder="e.g. Warm Autumn">
+        <div class="custom-palette-builder-section">
+          <div class="custom-palette-builder-heading">
+            <strong>Choose Your Colors</strong>
+            <span id="custom-palette-selection-count">0 selected</span>
+          </div>
+          <div id="custom-palette-available" class="custom-palette-available"></div>
+          <p id="custom-palette-no-colors" class="designer-color-empty hidden">Save some colors to My Designer Colors first.</p>
+        </div>
+        <div class="custom-palette-builder-section">
+          <strong>Your Palette</strong>
+          <p class="custom-palette-intro">Use the arrows to change the color order.</p>
+          <div id="custom-palette-selected" class="custom-palette-selected"></div>
+          <p id="custom-palette-minimum" class="designer-color-empty">Select at least 2 colors. You can use up to 12.</p>
+        </div>
+        <div class="custom-palette-builder-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeCustomPaletteBuilder()">Cancel</button>
+          <button type="button" id="btn-save-custom-palette" class="btn btn-save-custom-palette" onclick="saveCustomPalette()">Save Palette</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RATIO & COMPLIANCE DISPLAY -->
+    <section class="card result-card">
+      <div class="ratio-header">
+        <span class="ratio-label">Contrast Ratio</span>
+        <span id="contrast-ratio" class="ratio-value">4.54:1</span>
+      </div>
+
+      <div class="badge-grid">
+        <div id="badge-aa-normal" class="badge">AA Normal (4.5:1)</div>
+        <div id="badge-aa-large" class="badge">AA Large (3.0:1)</div>
+        <div id="badge-aaa-normal" class="badge">AAA Normal (7.0:1)</div>
+        <div id="badge-aaa-large" class="badge">AAA Large (4.5:1)</div>
+      </div>
+
+      <button id="btn-autofix" class="btn btn-autofix hidden" onclick="autoFixContrast()">
+        ✨ Auto-Fix Text Color for AAA Pass
+      </button>
+    </section>
+
+    <!-- LIVE PREVIEW SECTION -->
+    <section class="card preview-card">
+      <h3>Live Preview</h3>
+      <div id="preview-box" class="preview-box">
+        <h4>Sample Heading (Bold)</h4>
+        <p>This is standard body text used to evaluate legibility and Web Content Accessibility Guidelines compliance.</p>
+        <button id="preview-btn" class="preview-btn">Interactive Button</button>
+      </div>
+
+      <button id="btn-reset" class="btn btn-reset" onclick="resetApp()" style="margin-top: 16px; width: 100%; background-color: #2a2a2a; color: #a0a0a0; border: 1px solid #333;">
+        🔄 Reset App to Defaults
+      </button>
+    </section>
+
+    <button type="button" class="palette-tools-trigger" onclick="openPaletteModal()">
+      Palette Tools
+    </button>
+  </div>
+
+  <div id="palette-modal" class="modal palette-modal hidden" role="dialog" aria-modal="true" aria-labelledby="palette-modal-title">
+    <div class="modal-content palette-modal-content">
+      <div class="modal-header palette-modal-header">
+        <div>
+          <h2 id="palette-modal-title">Color Palette Tools</h2>
+          <p class="palette-modal-intro">Generate, remix, and save palettes from your uploaded images.</p>
+        </div>
+        <button type="button" class="btn-close" onclick="closePaletteModal()" aria-label="Close palette tools">&times;</button>
+      </div>
+      <div class="palette-modal-scroll">
+        <section id="palette-empty-state" class="palette-empty-state">
+          <h3>Your palettes will appear here</h3>
+          <p>Upload an image or screenshot on the main screen to automatically create three color palette variations.</p>
+          <p class="palette-empty-note">You can also save palettes to keep them here for later.</p>
+        </section>
+        <section id="palette-results" class="palette-results hidden">
+          <div class="palette-section-heading">
+            <div>
+              <h3>Generated Color Palettes</h3>
+              <p>Three variations with six colors each. Tap a swatch to apply it to your selected color.</p>
+            </div>
+            <button id="btn-remix-palettes" class="btn btn-remix">↻ Remix</button>
+          </div>
+          <div id="palette-variations" class="palette-variations"></div>
+        </section>
+
+        <section id="saved-palettes-section" class="card saved-palettes-section hidden">
+          <div>
+            <h3>Saved Palettes</h3>
+            <p class="canvas-hint">Stored locally on this device.</p>
+          </div>
+          <div id="saved-palettes-list" class="saved-palettes-list"></div>
+          <div class="palette-backup-footer">
+            <div class="palette-backup-actions">
+              <button type="button" class="btn btn-secondary" onclick="exportAllPalettesBackup()">↓ Backup All</button>
+              <button type="button" class="btn btn-secondary" onclick="document.getElementById('palette-backup-file').click()">↑ Import Backup</button>
+              <input id="palette-backup-file" type="file" accept=".json,application/json" class="hidden" aria-label="Choose a Contrast Checker backup file" onchange="importPalettesBackup(this.files[0]); this.value='';">
+            </div>
+            <p class="palette-backup-hint">Back up your saved palettes and My Designer Colors so you can restore them if you reinstall the app.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <footer class="web-app-footer"><a href="/contrast-checker/">About Contrast Checker</a><span>·</span><a href="/guides/transfer-color-palettes/">Move palettes between devices</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Transfer Color Palettes Between Your Phone and Computer</title>
+<meta name="description" content="Learn how to back up and import saved Contrast Checker palettes between Android and your computer using a JSON backup file.">
+<link rel="canonical" href="https://brandymd.github.io/guides/transfer-color-palettes/">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:title" content="Transfer Color Palettes Between Phone and Computer">
+<meta property="og:description" content="Use Contrast Checker JSON backups to move saved palettes and Designer Colors between Android and a computer.">
+<meta property="og:type" content="article">
+</head>
+<body>
+<header class="nav"><div class="container nav-inner"><a class="brand" href="/">Android Apps &amp; Digital Tools</a><nav class="nav-links" aria-label="Main navigation"><a href="/#apps">Apps</a><a href="/#guides">Guides</a><a href="/contrast-checker/">Contrast Checker</a></nav></div></header>
+<main class="article">
+<div class="breadcrumbs"><a href="/">Home</a> / <a href="/contrast-checker/">Contrast Checker</a> / Palette transfer</div>
+<div class="eyebrow">Contrast Checker help</div>
+<h1>Move Color Palettes Between Your Phone and Computer</h1>
+<p class="lede">Your saved palettes do not automatically sync between the Android app and the browser version. To move them, create a backup file on the device that has your palettes, transfer that file, and import it on the other device.</p>
+<div class="callout"><strong>Use Backup All and Import Backup for moving palettes.</strong> The JSON backup keeps palette names and color values so they can be restored and edited. A PNG export is just an image of a palette; it cannot be imported as editable palette data.</div>
+<div class="actions"><a class="btn primary" href="/contrast-checker/web/">Open Contrast Checker Online</a><a class="btn secondary" href="https://play.google.com/store/apps/details?id=com.a11y.contrastchecker" target="_blank" rel="noopener noreferrer">Get the Android app</a></div>
+
+<h2>What gets transferred?</h2>
+<p>The <strong>Backup All</strong> file includes your saved palettes and your My Designer Colors collection. It does not include unsaved generated palettes or every setting in the app. Save a generated palette first if you want it included in the backup.</p>
+<p>Imports add palettes and merge Designer Colors with the colors already stored on that device. They are not intended to erase your existing collection. A palette with an ID that already exists is skipped to avoid importing the same saved palette twice.</p>
+
+<h2>Phone to computer</h2>
+<ol>
+<li>Open Contrast Checker on your Android phone.</li>
+<li>Open <strong>Palette Tools</strong> and choose <strong>Backup All</strong>.</li>
+<li>The JSON backup is saved in your phone's <strong>Documents/Contrast Checker</strong> folder.</li>
+<li>Move the file to your computer using a method you prefer, such as USB cable, Google Drive, or another file-transfer service.</li>
+<li>Open the <a href="/contrast-checker/web/">browser version</a> on your computer.</li>
+<li>Open <strong>Palette Tools</strong>, choose <strong>Import Backup</strong>, and select the JSON file you transferred.</li>
+</ol>
+
+<h2>Computer to phone</h2>
+<ol>
+<li>Open the <a href="/contrast-checker/web/">browser version</a> on your computer.</li>
+<li>Open <strong>Palette Tools</strong> and choose <strong>Backup All</strong>. Your browser downloads a JSON backup file, usually to your Downloads folder.</li>
+<li>Transfer that JSON file to your Android phone using USB, Google Drive, or another file-transfer method.</li>
+<li>Open Contrast Checker on your phone and go to <strong>Palette Tools</strong>.</li>
+<li>Choose <strong>Import Backup</strong> and select the JSON backup file from your phone.</li>
+</ol>
+
+<h2>What is the difference between a JSON backup and a PNG?</h2>
+<div class="grid">
+<article class="card"><h3>JSON backup</h3><p>Use this when you want to move or restore your saved palette data. It preserves saved palette names and HEX color values, plus My Designer Colors.</p></article>
+<article class="card"><h3>PNG palette image</h3><p>Use this when you want a visual reference to share, view, or place in a design. It is an image, not an editable backup, and cannot be imported back into Palette Tools.</p></article>
+</div>
+
+<h2>Important things to know</h2>
+<ul>
+<li><strong>No automatic sync:</strong> the browser and Android app keep their own local collections. Use a JSON backup whenever you want to transfer changes between them.</li>
+<li><strong>Keep a copy:</strong> save your JSON backup somewhere safe. It is useful if you clear browser data, change computers, or reinstall the Android app.</li>
+<li><strong>Import adds data:</strong> importing merges Designer Colors and adds saved palettes that are not already present. It does not replace your whole collection.</li>
+<li><strong>Save before backing up:</strong> generated palettes need to be saved before they are included in Backup All.</li>
+<li><strong>Browser storage is local:</strong> clearing site data or browser storage can remove palettes saved in that browser. Export a backup before clearing it.</li>
+</ul>
+
+<div class="callout"><strong>Quick rule:</strong> choose <em>Backup All</em> on the device where the palettes currently live, transfer the JSON file, then choose <em>Import Backup</em> on the destination device.</div>
+<div class="actions"><a class="btn primary" href="/contrast-checker/web/">Try Contrast Checker Online</a><a class="btn secondary" href="/contrast-checker/">View app features</a></div>
+<div class="related"><h2>Related</h2><ul><li><a href="/guides/create-color-palette-from-picture/">Create a color palette from a picture</a></li><li><a href="/guides/extract-colors-from-screenshot-graphic-design/">Extract colors from a screenshot for graphic design</a></li><li><a href="/guides/wcag-contrast-ratio/">Understand WCAG contrast ratios</a></li></ul></div>
+</main>
+<footer class="footer"><div class="container"><strong>Android Apps &amp; Digital Tools</strong><br><span>Practical Android utilities and simple digital tools by Brandy Disher.</span></div></footer>
+</body></html>
