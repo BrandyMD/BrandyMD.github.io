@@ -27,35 +27,31 @@
 <a class="brand" href="/">Android Apps &amp; Digital Tools</a>
 <nav class="nav-links" aria-label="Main navigation">
 <a href="/#apps">Apps</a><a href="/#guides">Guides</a><a href="/contrast-checker/">Contrast Checker</a>
-</nav></div></header><main><article class="article container">
-<div class="breadcrumbs"><a href="/">Home</a> / Guides</div>
-<div class="eyebrow">Design guide</div>
-<h1>How to Find a Hex Code From an Image</h1>
-<p class="lede">If the color you want already exists in an image, you do not need to recreate it by eye. Sample the actual pixel and copy the resulting hex value.</p>
-
-<h2>Find the color in five steps</h2>
-<ol>
-<li>Save the image, screenshot or mockup that contains the color.</li>
-<li>Open it in a pixel color picker.</li>
-<li>Zoom in if the area is small or surrounded by similar shades.</li>
-<li>Tap the exact pixel you want to identify.</li>
-<li>Copy the hex value and test it in your design.</li>
-</ol>
-<h2>Image color vs. design color</h2>
-<p>Photos often contain many closely related shades because of lighting, reflections and compression. If you are building a reusable palette, sample several nearby pixels and choose the value that best represents the visual role you want.</p>
-<h2>Common uses</h2>
-<ul>
-<li>Finding a brand-like color from inspiration imagery.</li>
-<li>Matching a UI color from a screenshot.</li>
-<li>Recreating a palette in CSS or a design program.</li>
-<li>Pulling colors from product photography or digital artwork.</li>
-<li>Sampling a color and immediately checking whether it works with text.</li>
-</ul>
-
-<div class="callout"><strong>Want the shortcut?</strong> <a href="https://play.google.com/store/apps/details?id=com.a11y.contrastchecker">Contrast Checker – WCAG 2.1</a> gives you a purpose-built Android tool for this workflow.</div>
-<div class="related"><h2>Related guides</h2><ul><li><a href="/guides/extract-hex-code-from-screenshot/">Extract a hex code from a screenshot</a></li><li><a href="/guides/accessible-text-colors/">Choose accessible text colors</a></li><li><a href="/guides/check-website-colors-for-accessibility/">Check website colors for accessibility</a></li></ul></div>
+</nav></div></header><main>
+<article class="article container">
+<div class="breadcrumbs"><a href="/">Home</a> / <a href="/#guides">Guides</a> / Image color sampling</div>
+<div class="eyebrow">Image color guide</div><h1>How to Find a HEX Color From a Photo or Artwork</h1>
+<p class="lede">A photograph, illustration or product image can be a useful source of color inspiration. You can sample a specific pixel to identify one shade, or explore a group of representative colors and refine them into a palette.</p>
+<p>This guide focuses on photos, artwork and visual inspiration. If you are trying to identify one exact interface color in a website or app screenshot, use the more specific <a href="/guides/extract-hex-code-from-screenshot/">screenshot pixel-sampling tutorial</a>.</p>
+<h2>Choose the right sampling approach</h2>
+<p>Use manual pixel sampling when you already know which detail matters: a flower petal, a painted surface, a fabric swatch or one accent in an illustration. Use automatic palette extraction when you want to explore several colors from the image without choosing every point yourself. The two methods answer different questions, and you can use both on the same image.</p>
+<h2>Find one exact color in an image</h2>
+<ol><li><strong>Choose a clear source.</strong> Use the original photo or artwork at a useful resolution rather than a tiny preview.</li><li><strong>Open a pixel color picker.</strong> Load the image into Contrast Checker or another tool that reports the HEX value at a selected point.</li><li><strong>Find a representative area.</strong> Choose a region that is not crossed by a reflection, shadow, edge or texture unless that effect is the color you want.</li><li><strong>Sample the pixel.</strong> Tap the point and copy the six-digit HEX value.</li><li><strong>Compare nearby points.</strong> If the surface has texture or uneven lighting, sample several locations and decide which value best represents the role you need.</li></ol>
+<h2>Why a photograph contains many versions of one color</h2>
+<p>A blue ceramic bowl may appear to contain dozens of blues because the light falls differently across its curved surface. A leaf may have highlights, veins, shadows and reflected light. The camera, editing process and compression can also change individual pixels. A sampled HEX code describes the pixel in the image, not necessarily the original paint, fabric dye or manufacturer's official color specification.</p>
+<p>For that reason, do not assume the darkest or brightest sampled point is the best palette color. Think about how the color will be used. A shadow may be too dark for a background; a highlight may be too pale to represent the main color. Sample the area that matches the visual role you want to create.</p>
+<h2>Explore a palette from the whole image</h2>
+<p>If you want a broader starting point, upload the image and use automatic palette generation. Contrast Checker can create six-color palettes and variations that you can remix. Treat the result as a collection of candidates, not a finished design system. Keep colors that support the intended mood and discard colors that distract from it.</p>
+<h2>Turn the sampled colors into a usable set</h2>
+<ol><li><strong>Pick a dominant color.</strong> Choose the shade that best represents the subject or mood.</li><li><strong>Add supporting colors.</strong> Look for nearby or complementary colors that can create variety without competing with the main color.</li><li><strong>Choose a neutral.</strong> A palette often needs a restrained light or dark color for empty space, text or backgrounds.</li><li><strong>Assign roles.</strong> Decide which colors are primary, supporting, accent and neutral rather than using every swatch equally.</li><li><strong>Test the palette in a layout.</strong> Place the colors into a sample card, poster, presentation or interface to see how they work at real sizes.</li></ol>
+<h2>Common mistakes when sampling image colors</h2>
+<ul><li><strong>Sampling a reflection:</strong> glossy surfaces can create a bright highlight that does not represent the base color.</li><li><strong>Using a shadow as the main shade:</strong> shadow pixels may be useful as a dark accent but too heavy for the dominant color.</li><li><strong>Keeping every extracted swatch:</strong> a useful palette is edited; it does not need to include every color in the source.</li><li><strong>Confusing a sampled color with a brand specification:</strong> verify official brand colors against published guidelines when accuracy matters.</li><li><strong>Skipping contrast checks:</strong> an attractive palette is not automatically readable when colors are used for text.</li></ul>
+<h2>When you need an exact screenshot color instead</h2>
+<p>For app interfaces, website buttons and text, the most useful point may be a clean pixel inside a flat UI element. See <a href="/guides/extract-hex-code-from-screenshot/">How to Extract an Exact HEX Code From a Screenshot</a> for guidance on anti-aliased edges, gradients and interface details.</p>
+<div class="callout"><strong>Try image sampling:</strong> <a href="/contrast-checker/web/">Open Contrast Checker Online</a> to upload a photo or graphic, sample a pixel, explore automatic palettes and create your own custom palette.</div>
+<div class="related"><h2>Related guides</h2><ul><li><a href="/guides/create-color-palette-from-picture/">Create a color palette from a picture</a></li><li><a href="/guides/build-a-color-palette-that-works/">Build a color palette that works</a></li><li><a href="/guides/extract-colors-from-screenshot-graphic-design/">Use extracted colors in graphic design</a></li></ul></div>
 </article></main><footer class="footer"><div class="container">
 <strong>Android Apps &amp; Digital Tools</strong><br>
 <span>Practical Android utilities and simple digital tools by Brandy Disher.</span>
-</div></footer>
+<nav class="footer-links" aria-label="Site information"><a href="/about/">About</a><a href="/privacy-policy/">Privacy Policy</a><a href="https://github.com/BrandyMD" target="_blank" rel="noopener noreferrer">Contact</a></nav></div></footer>
 </body></html>
