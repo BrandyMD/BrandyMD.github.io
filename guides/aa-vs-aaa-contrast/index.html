@@ -27,28 +27,31 @@
 <a class="brand" href="/">Android Apps &amp; Digital Tools</a>
 <nav class="nav-links" aria-label="Main navigation">
 <a href="/#apps">Apps</a><a href="/#guides">Guides</a><a href="/contrast-checker/">Contrast Checker</a>
-</nav></div></header><main><article class="article container">
-<div class="breadcrumbs"><a href="/">Home</a> / Guides</div>
-<div class="eyebrow">Accessibility guide</div>
-<h1>AA vs AAA Contrast Explained</h1>
-<p class="lede">AA and AAA are conformance levels used in WCAG. For color contrast, AAA generally asks for stronger text contrast than AA, but the required ratio also depends on whether the text is considered normal or large.</p>
-
-<h2>The quick comparison</h2>
-<ul>
-<li><strong>AA normal text:</strong> at least 4.5:1</li>
-<li><strong>AA large text:</strong> at least 3:1</li>
-<li><strong>AAA normal text:</strong> at least 7:1</li>
-<li><strong>AAA large text:</strong> at least 4.5:1</li>
-</ul>
-<h2>Should every design aim for AAA?</h2>
-<p>Stronger contrast can improve readability, but accessible design is a system-level task. A color pair that meets AAA does not automatically make the entire interface accessible, and some brand palettes may require careful tradeoffs across components and states.</p>
-<h2>Use the ratio as a test, not a guess</h2>
-<p>Two colors can look very different and still miss a target ratio, while another pair may pass even if the difference feels subtle. Check the numeric ratio for the exact values you plan to ship.</p>
-
-<div class="callout"><strong>Want the shortcut?</strong> <a href="https://play.google.com/store/apps/details?id=com.a11y.contrastchecker">Contrast Checker – WCAG 2.1</a> gives you a purpose-built Android tool for this workflow.</div>
-<div class="related"><h2>Related guides</h2><ul><li><a href="/guides/wcag-contrast-ratio/">What 4.5:1 contrast means</a></li><li><a href="/guides/accessible-text-colors/">Choose accessible text colors</a></li><li><a href="/guides/check-website-colors-for-accessibility/">Check website colors for accessibility</a></li></ul></div>
+</nav></div></header><main>
+<article class="article container">
+<div class="breadcrumbs"><a href="/">Home</a> / <a href="/#guides">Guides</a> / AA vs AAA</div>
+<div class="eyebrow">Accessibility guide</div><h1>WCAG AA vs AAA: What's the Difference?</h1>
+<p class="lede">WCAG Level AA and Level AAA are different levels of conformance. For text contrast, AAA requires a stronger luminance difference than AA, but the right target depends on text size, the standard you are working toward and the needs of your audience.</p>
+<h2>Quick comparison of text contrast thresholds</h2>
+<table><thead><tr><th>Text category</th><th>WCAG AA</th><th>WCAG AAA</th></tr></thead><tbody><tr><td>Normal text</td><td>4.5:1</td><td>7:1</td></tr><tr><td>Large text</td><td>3:1</td><td>4.5:1</td></tr></tbody></table>
+<p>These values are minimum contrast ratios. A higher ratio means a greater difference in relative luminance between the lighter and darker colors. The calculation is not a subjective rating of how attractive or comfortable a color pair looks.</p>
+<h2>What counts as large text?</h2>
+<p>For these WCAG text contrast criteria, large-scale text is at least 18 point regular or 14 point bold. At typical CSS pixel conversion, that is approximately 24 CSS pixels regular or 18.67 CSS pixels bold. Do not classify text as large just because it is a heading; check its actual size and weight.</p>
+<h2>When should a design aim for AA?</h2>
+<p>Level AA is a widely used target for general web content and is the level many accessibility policies and projects specify. It is a practical baseline for ordinary text, headings, labels and other content. If a project has a stated conformance requirement, follow that requirement rather than choosing a target informally.</p>
+<h2>When is AAA useful?</h2>
+<p>AAA can be a worthwhile design goal when stronger contrast is feasible, particularly for dense reading, small labels or content intended to be especially easy to distinguish. A team may choose to exceed AA for important text even when the whole site is not being evaluated for AAA conformance.</p>
+<p>However, AAA is not always achievable for every element in every design. Some visual treatments, brand colors or contexts may need alternatives. Do not treat an isolated AAA-passing text pair as proof that an entire page conforms to Level AAA.</p>
+<h2>Does passing AA or AAA make a whole interface accessible?</h2>
+<p>No. Text contrast is one part of accessibility. Keyboard access, focus visibility, meaningful labels, semantic structure, alternative text, error handling, captions and other requirements matter too. There are also separate contrast requirements for meaningful non-text visual information, such as certain control boundaries and graphical objects. Those should not be confused with the text thresholds in the table.</p>
+<h2>How to use the levels when choosing colors</h2>
+<ol><li>Identify whether the text is normal or large by its actual size and weight.</li><li>Choose the conformance target required by your project.</li><li>Measure the exact foreground and background colors with a contrast checker.</li><li>If the pair fails, adjust one or both colors and calculate again.</li><li>Repeat for links, buttons, form messages and other states, not just body text.</li></ol>
+<h2>Example: one pair can pass AA but fail AAA</h2>
+<p>A pair with a ratio of 5:1 meets the AA threshold for normal text because it exceeds 4.5:1. It does not meet the AAA threshold for normal text, which is 7:1. The same 5:1 pair exceeds both AA and AAA requirements for large text. This is why the category matters as much as the number.</p>
+<div class="callout"><strong>Check an actual color pair:</strong> <a href="/contrast-checker/web/">Use Contrast Checker online</a> to see the ratio and compare it with the target for your text size.</div>
+<div class="related"><h2>Related guides</h2><ul><li><a href="/guides/wcag-contrast-ratio/">What does a 4.5:1 contrast ratio mean?</a></li><li><a href="/guides/accessible-text-colors/">How to choose accessible text colors</a></li><li><a href="/guides/check-website-colors-for-accessibility/">How to check website colors for accessibility</a></li></ul></div>
 </article></main><footer class="footer"><div class="container">
 <strong>Android Apps &amp; Digital Tools</strong><br>
 <span>Practical Android utilities and simple digital tools by Brandy Disher.</span>
-</div></footer>
+<nav class="footer-links" aria-label="Site information"><a href="/about/">About</a><a href="/privacy-policy/">Privacy Policy</a><a href="https://github.com/BrandyMD" target="_blank" rel="noopener noreferrer">Contact</a></nav></div></footer>
 </body></html>
