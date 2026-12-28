@@ -27,32 +27,34 @@
 <a class="brand" href="/">Android Apps &amp; Digital Tools</a>
 <nav class="nav-links" aria-label="Main navigation">
 <a href="/#apps">Apps</a><a href="/#guides">Guides</a><a href="/contrast-checker/">Contrast Checker</a>
-</nav></div></header><main><article class="article container">
-<div class="breadcrumbs"><a href="/">Home</a> / Guides</div>
-<div class="eyebrow">Accessibility guide</div>
-<h1>How to Check Website Colors for Accessibility</h1>
-<p class="lede">A website color audit does not have to start with a giant accessibility report. Begin with the color combinations people must actually read and interact with, then test those pairs systematically.</p>
-
-<h2>Start with the highest-use color pairs</h2>
-<ol>
-<li>Body text against the main page background.</li>
-<li>Navigation and footer text.</li>
-<li>Buttons and the text inside them.</li>
-<li>Links in normal and hover/focus states.</li>
-<li>Form labels, hints, errors and validation messages.</li>
-<li>Text placed over photos, gradients or colored cards.</li>
-</ol>
-<h2>Use the exact production colors</h2>
-<p>Copy the hex values from your CSS or sample them from a screenshot of the real interface. Testing a “close enough” color can hide a failure that appears in production.</p>
-<h2>Fix systems, not isolated pixels</h2>
-<p>If the same failing color pair appears across many components, change the design token or shared CSS variable when possible. One system-level fix is easier to maintain than dozens of one-off overrides.</p>
-<h2>Recheck interactive states</h2>
-<p>Hover, focus, selected, disabled and error states often introduce new color combinations. Include them in the audit instead of testing only the default screen.</p>
-
-<div class="callout"><strong>Want the shortcut?</strong> <a href="https://play.google.com/store/apps/details?id=com.a11y.contrastchecker">Contrast Checker – WCAG 2.1</a> gives you a purpose-built Android tool for this workflow.</div>
-<div class="related"><h2>Related guides</h2><ul><li><a href="/guides/accessible-text-colors/">Choose accessible text colors</a></li><li><a href="/guides/aa-vs-aaa-contrast/">AA vs AAA contrast explained</a></li><li><a href="/guides/extract-hex-code-from-screenshot/">Extract a hex code from a screenshot</a></li></ul></div>
+</nav></div></header><main>
+<article class="article container">
+<div class="breadcrumbs"><a href="/">Home</a> / <a href="/#guides">Guides</a> / Website color audit</div>
+<div class="eyebrow">Accessibility guide</div><h1>How to Audit Website Colors for Accessibility</h1>
+<p class="lede">A useful website color audit checks the combinations people actually read and interact with—not just the brand palette or the default body text. Review real components, states and backgrounds, then fix repeated problems at the design-system level.</p>
+<h2>1. Make an inventory of important color pairs</h2>
+<p>Start with the parts of the interface users rely on most. Record both the foreground and background colors for:</p>
+<ul><li>Body text, headings and smaller supporting text.</li><li>Navigation links, breadcrumbs and footer content.</li><li>Primary and secondary buttons, including their labels.</li><li>Links in their normal, hover and focus states.</li><li>Form labels, placeholders, helper text, errors and success messages.</li><li>Text placed over cards, photographs, gradients and banners.</li><li>Selected tabs, checkboxes, toggles and other meaningful control states.</li></ul>
+<h2>2. Test the actual production values</h2>
+<p>Use the HEX values from the site's CSS variables or computed styles whenever possible. If you only have a screenshot, sample the visible pixel as a practical reference, but remember that anti-aliasing, transparency and image compression can change the sampled value.</p>
+<p>Do not test a slightly darker or lighter color and assume the production color will pass. Small changes can move a combination across a threshold. Record the exact pair and the measured ratio so the result can be reproduced.</p>
+<h2>3. Compare text against the correct target</h2>
+<p>For WCAG AA text contrast, normal text needs at least 4.5:1. Large text needs at least 3:1; large text is at least 18 point regular or 14 point bold. AAA text targets are 7:1 for normal text and 4.5:1 for large text. Check the text category and conformance target before marking a pair as passing.</p>
+<p>Text contrast is not the only visual contrast consideration. Meaningful graphical objects and parts of user-interface components can have separate non-text contrast requirements. Also make sure that color is not the only way information or state is communicated.</p>
+<h2>4. Review interactive states separately</h2>
+<p>A button can pass in its default state and become difficult to read on hover. A form field may have a clear border until it receives focus or displays an error. Test each state that users can encounter, including keyboard focus, selected, pressed, disabled and validation states. Disabled controls have different treatment under WCAG, but should still be understandable in the context of the interface.</p>
+<h2>5. Fix shared design tokens before one-off components</h2>
+<p>If the same failing gray appears across many pages, update the shared color token or CSS variable rather than patching every element individually. Create a documented accessible variant for text, links or buttons. This makes future pages more consistent and reduces the chance that a later design change reintroduces the same problem.</p>
+<h2>6. Recheck the complete component after a change</h2>
+<p>Changing a button's text color may fix the label but leave its boundary hard to distinguish from the surrounding surface. Changing a link color may improve contrast but remove the only visual cue that it is a link. Recheck the full component and preserve clear interaction cues such as underlines, focus outlines, labels and icons.</p>
+<h2>Keep a simple audit record</h2>
+<p>A small spreadsheet or issue list is enough for many projects. Include the page or component, state, foreground HEX, background HEX, measured ratio, required target, result and planned fix. After updating the shared color, retest every component that uses it. This turns an informal visual review into a repeatable process.</p>
+<h2>Example audit entry</h2>
+<p>Imagine a primary button uses white text on a blue background. Record the exact blue and white values, calculate the text contrast, then verify the button's hover and focus states. If the text passes but the button outline disappears against the page background, address that non-text distinction separately rather than assuming the text result covers it.</p>
+<div class="callout"><strong>Check color pairs:</strong> <a href="/contrast-checker/web/">Use Contrast Checker online</a> to calculate foreground/background contrast. For a broader process, see <a href="/guides/accessible-text-colors/">how to choose accessible text colors</a>.</div>
+<div class="related"><h2>Related guides</h2><ul><li><a href="/guides/aa-vs-aaa-contrast/">AA vs AAA contrast explained</a></li><li><a href="/guides/wcag-contrast-ratio/">What a 4.5:1 ratio means</a></li><li><a href="/guides/color-vision-deficiency-design/">Design for color vision differences</a></li></ul></div>
 </article></main><footer class="footer"><div class="container">
 <strong>Android Apps &amp; Digital Tools</strong><br>
 <span>Practical Android utilities and simple digital tools by Brandy Disher.</span>
-</div></footer>
+<nav class="footer-links" aria-label="Site information"><a href="/about/">About</a><a href="/privacy-policy/">Privacy Policy</a><a href="https://github.com/BrandyMD" target="_blank" rel="noopener noreferrer">Contact</a></nav></div></footer>
 </body></html>
