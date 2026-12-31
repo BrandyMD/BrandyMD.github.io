@@ -18,6 +18,114 @@
 <section><div class="container"><div class="feature"><div><span class="tag">Screenshot color sampling + WCAG contrast</span><h2>Turn a visual reference into a color you can use.</h2><p class="lede">Found a shade you love in a website, app mockup, photograph or piece of artwork? Sample the pixel instead of trying to match it by eye.</p><ul><li>Load a screenshot, artwork or image.</li><li>Choose Text or Background under Targeting.</li><li>Tap the exact pixel you want to sample; its HEX value appears in the selected color field.</li><li>Copy the six-digit HEX value.</li><li>Compare foreground and background colors.</li><li>Check common WCAG AA and AAA text contrast thresholds.</li><li>Generate six-color palettes from images, with three initial palette variations to explore.</li><li>Remix generated palettes to explore different color combinations.</li><li>Choose colors manually and save custom Designer palettes in Palette Tools.</li></ul><div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.a11y.contrastchecker" target="_blank" rel="noopener noreferrer">Try Contrast Checker</a></div></div><div class="phone"><img src="/assets/contrast-checker.webp" alt="Contrast Checker Android app screenshot showing image color sampling and contrast checking"></div></div></div></section>
 <section><div class="container"><div class="feature"><div><div class="eyebrow">Try it in your browser</div><h2>Use Contrast Checker on your computer, too.</h2><p class="lede">Sample image colors, generate and save palettes, and check WCAG contrast right from your browser. Back up saved palettes as a JSON file to move them between your computer and Android phone.</p><div class="actions"><a class="btn primary" href="/contrast-checker/web/">Try Contrast Checker Online</a><a class="btn secondary" href="/guides/transfer-color-palettes/">How palette transfer works</a></div></div><div class="card"><h3>One palette collection, two places</h3><p>Use Backup All to export saved palettes and Designer Colors. Import that JSON file on the other device whenever you want to transfer your work.</p></div></div></div></section>
 <section id="how-it-works"><div class="container"><div class="eyebrow">A simple workflow</div><h2>From screenshot to HEX code in a few steps</h2><div class="grid"><article class="card"><span class="tag">Step 1</span><h3>Load your image</h3><p>Choose a saved screenshot, photo, graphic or interface reference from your Android device.</p></article><article class="card"><span class="tag">Step 2</span><h3>Choose what you are sampling</h3><p>Select Text or Background under Targeting, then tap the exact pixel you want. Its HEX value appears in the corresponding color field.</p></article><article class="card"><span class="tag">Step 3</span><h3>Copy and check</h3><p>Copy the HEX code for your project, then compare color pairs to check text contrast.</p></article></div><p class="small">You can use image sampling when you need one exact color, or use the palette tools when you want to explore a broader color scheme. Generated palettes contain six colors, and you can remix them or save a custom palette for later.</p></div></section>
+
+<section class="cc-tutorial" id="feature-walkthrough">
+  <div class="container">
+    <div class="eyebrow">A closer look at the workflow</div>
+    <h2>Use one image in three different ways</h2>
+    <p class="cc-intro">A screenshot or photo can be a source for a single exact color, a starting point for a complete palette, or a reference for testing readable text. Those are related jobs, but they are not the same tool action. Here is how to choose the right one.</p>
+
+    <article class="cc-tutorial-row">
+      <div class="cc-tutorial-copy">
+        <span class="tag">1 · Sample one exact pixel</span>
+        <h3>Pick the color you can actually point to</h3>
+        <p>Use <strong>Upload Screenshot to Sample Colors</strong> when you already know which part of an image you want to reuse. A website button, a plant leaf, a product label, or a color in an app mockup can all be sampled directly.</p>
+        <ol>
+          <li>Load the image from your device.</li>
+          <li>Under <strong>Targeting</strong>, choose <strong>Text</strong> or <strong>Background</strong>.</li>
+          <li>Tap the pixel whose color you want. The corresponding HEX field updates.</li>
+          <li>Tap another part of the image to refine the color, or use the color controls to adjust it.</li>
+        </ol>
+        <p><strong>A small but useful detail:</strong> after you sample the text color, the app switches the target to Background. After you sample the background, it switches back to Text. That makes it easier to collect a pair without repeatedly changing the target yourself.</p>
+        <p>The HEX value represents the pixel in the image you loaded. It is not necessarily the original design-file value: image compression, gradients, shadows, transparency, and resizing can change the visible pixel color.</p>
+      </div>
+      <figure class="cc-shot">
+        <img src="/assets/contrast-checker/1000055242.jpg" alt="Contrast Checker sampling a warm brown pixel from a succulent photo, showing HEX #864822 and a 7.09 to 1 contrast ratio" loading="lazy" decoding="async">
+        <figcaption>One tap samples the selected pixel. In this example, the sampled text color is #864822.</figcaption>
+      </figure>
+    </article>
+
+    <article class="cc-tutorial-row cc-tutorial-row-reverse">
+      <div class="cc-tutorial-copy">
+        <span class="tag">2 · Check the color pair</span>
+        <h3>See whether the sampled color is readable on its background</h3>
+        <p>Sampling a color does not automatically make it accessible. The contrast result depends on the relationship between the text and background colors, so test the pair you plan to use.</p>
+        <ul>
+          <li><strong>AA Normal:</strong> at least 4.5:1 for normal text.</li>
+          <li><strong>AA Large:</strong> at least 3:1 for large text.</li>
+          <li><strong>AAA Normal:</strong> at least 7:1 for normal text.</li>
+          <li><strong>AAA Large:</strong> at least 4.5:1 for large text.</li>
+        </ul>
+        <p>The example below shows why a tiny visual adjustment can matter: a ratio of 4.49:1 falls just short of the 4.5:1 AA normal-text threshold. Sampling a darker brown produces 7.09:1 against white, passing all four displayed thresholds.</p>
+        <p>The <strong>Live Preview</strong> lets you judge the selected pair on sample heading text, body text, and a button. Use it as a quick check, then test the real interface in its actual type size, weight, and layout. Contrast alone is not a complete accessibility audit.</p>
+      </div>
+      <figure class="cc-shot">
+        <img src="/assets/contrast-checker/1000055241.jpg" alt="Contrast Checker showing a 4.49 to 1 ratio that narrowly fails AA normal text while passing AA large text" loading="lazy" decoding="async">
+        <figcaption>4.49:1 is close, but it is still below the 4.5:1 AA normal-text requirement.</figcaption>
+      </figure>
+    </article>
+
+    <article class="cc-tutorial-row">
+      <div class="cc-tutorial-copy">
+        <span class="tag">3 · Explore a whole image</span>
+        <h3>Generate palettes when you want ideas, not one pixel</h3>
+        <p>Open <strong>Palette Tools</strong> after loading an image. Contrast Checker creates three six-color variations from the image:</p>
+        <ul>
+          <li><strong>Dominant</strong> emphasizes the strongest color groups.</li>
+          <li><strong>Balanced</strong> gives a varied mix of tones from the image.</li>
+          <li><strong>Accent</strong> offers another grouping of the image colors.</li>
+        </ul>
+        <p>These are three starting points, not three guaranteed color-harmony rules. Compare the swatches and choose the variation that suits the job. Select <strong>Remix</strong> to generate another set of variations from the same loaded image.</p>
+        <p>Each swatch has two useful actions: tap the color itself to apply it to the currently selected Text or Background field, or choose <strong>+ My Colors</strong> to keep that HEX value in your personal color collection.</p>
+      </div>
+      <figure class="cc-shot">
+        <img src="/assets/contrast-checker/1000055246.jpg" alt="Contrast Checker Palette Tools displaying Dominant, Balanced, and Accent generated palettes with six colors in each" loading="lazy" decoding="async">
+        <figcaption>Three variations are generated, with six swatches in each. Remix explores another set.</figcaption>
+      </figure>
+    </article>
+
+    <article class="cc-tutorial-row cc-tutorial-row-reverse">
+      <div class="cc-tutorial-copy">
+        <span class="tag">4 · Build your own color library</span>
+        <h3>Keep useful colors separate from finished palettes</h3>
+        <p>The color selector brings several sources together so you do not have to start from scratch every time:</p>
+        <ul>
+          <li><strong>Designer Palette:</strong> built-in quick colors for common starting points.</li>
+          <li><strong>Screenshot Colors:</strong> six colors extracted from the image you loaded.</li>
+          <li><strong>My Designer Colors:</strong> individual HEX values you chose to save.</li>
+          <li><strong>Recently Used:</strong> a short list of colors you selected recently.</li>
+          <li><strong>Custom Color:</strong> choose a color manually or enter a HEX value.</li>
+        </ul>
+        <p>Use <strong>+ Save</strong> beside a screenshot or recent color, or choose <strong>Save Current Color to My Designer Colors</strong> for the active color. Saved Designer Colors stay on that device and can be reused when you create a custom palette.</p>
+      </div>
+      <figure class="cc-shot">
+        <img src="/assets/contrast-checker/1000055249.jpg" alt="Contrast Checker color selector showing six Screenshot Colors and a separate My Designer Colors collection" loading="lazy" decoding="async">
+        <figcaption>Screenshot Colors are temporary suggestions; save the ones worth keeping to My Designer Colors.</figcaption>
+      </figure>
+    </article>
+
+    <article class="cc-tutorial-row">
+      <div class="cc-tutorial-copy">
+        <span class="tag">5 · Save a named combination</span>
+        <h3>Turn individual swatches into a custom palette</h3>
+        <p>When you have saved a few colors to <strong>My Designer Colors</strong>, choose <strong>Create Custom Palette</strong>. Give the palette a name, select at least two colors, and arrange their order with the arrow controls. A custom palette can contain up to twelve colors.</p>
+        <p>Saving it adds the named palette to <strong>Saved Palettes</strong>. You can return later to edit its colors, rename it, export it as an image, or delete it. Generated palettes can also be saved by choosing <strong>Save Palette</strong> and entering a name.</p>
+        <p>This is useful when you are collecting colors for a particular project: for example, one palette for a plant-care app, another for a warm editorial layout, and another for a website redesign. The name helps you remember the purpose instead of keeping a pile of anonymous swatches.</p>
+      </div>
+      <figure class="cc-shot">
+        <img src="/assets/contrast-checker/1000055245.jpg" alt="Contrast Checker Saved Palettes list showing a saved image palette and a custom palette named Cozy-autumn" loading="lazy" decoding="async">
+        <figcaption>Saved palettes remain organized by name and can be edited, renamed, exported, or deleted.</figcaption>
+      </figure>
+    </article>
+
+    <div class="callout">
+      <h3>One important distinction: saving is not backing up</h3>
+      <p>Saved palettes and Designer Colors are stored locally on the device or browser where you created them. To move them to another device, open <strong>Palette Tools</strong> and use <strong>Backup All</strong> to create a JSON backup file. Import that file on the other device. Export Image creates a shareable palette picture; Backup All creates a restorable data file. They do different jobs.</p>
+      <a class="btn secondary" href="/guides/transfer-color-palettes/">Follow the step-by-step palette transfer guide</a>
+    </div>
+  </div>
+</section>
+
 <section><div class="container"><div class="eyebrow">Made for practical color work</div><h2>Useful for designers, developers and accessibility checks</h2><div class="grid"><article class="card"><h3>Graphic design &amp; digital art</h3><p>Generate six-color palettes from photographs, illustrations and visual references. Explore the initial variations, remix combinations, or create and save a custom Designer palette.</p><a class="cta" href="/guides/extract-colors-from-screenshot-graphic-design/">Read the graphic design tutorial →</a></article><article class="card"><h3>UI/UX &amp; web design</h3><p>Identify visible colors in website screenshots, app interfaces and mockups, then reuse the values in compatible design tools.</p><a class="cta" href="/guides/extract-hex-code-from-screenshot/">Learn screenshot color sampling →</a></article><article class="card"><h3>Readable text &amp; accessibility</h3><p>Compare foreground and background colors and check whether text combinations meet common WCAG contrast requirements.</p><a class="cta" href="/guides/wcag-contrast-ratio/">Understand WCAG contrast ratios →</a></article></div></div></section>
 <section><div class="container"><div class="feature"><div><div class="eyebrow">Color is only half the job</div><h2>Love the color? Make sure the text is readable, too.</h2><p class="lede">A sampled color may look right in your design, but the text placed on top of it still needs enough contrast. Compare your foreground and background values and check the ratio before you publish.</p><a class="btn secondary" href="/guides/accessible-text-colors/">Learn how to choose accessible text colors</a></div><div class="card"><h3>Common WCAG 2.1 AA text thresholds</h3><ul><li><strong>4.5:1</strong> for normal-sized text</li><li><strong>3:1</strong> for large text</li></ul><p class="small">Contrast is one part of accessibility, not a complete accessibility audit.</p></div></div></div></section>
 <section><div class="container"><h2>Explore the color guides</h2><div class="guide-list"><a class="card" href="/guides/transfer-color-palettes/"><h3>Move palettes between phone and computer</h3><p>Back up and import your saved palettes with a JSON file.</p></a><a class="card" href="/guides/extract-colors-from-screenshot-graphic-design/"><h3>Extract HEX colors from screenshots for graphic design</h3><p>Use image color sampling in a practical creative workflow.</p></a><a class="card" href="/guides/extract-hex-code-from-screenshot/"><h3>How to extract a HEX code from a screenshot</h3><p>Find a specific color in a saved screenshot.</p></a><a class="card" href="/guides/find-hex-code-from-image/"><h3>How to find a HEX code from a photo or artwork</h3><p>Sample representative colors from photography, illustrations and visual references.</p></a><a class="card" href="/guides/wcag-contrast-ratio/"><h3>What does a 4.5:1 contrast ratio mean?</h3><p>Understand common WCAG contrast thresholds.</p></a><a class="card" href="/guides/accessible-text-colors/"><h3>How to choose accessible text colors</h3><p>Check foreground and background color pairs.</p></a></div></div></section>
