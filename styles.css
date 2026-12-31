@@ -72,3 +72,19 @@ section{padding:34px 0 64px}
 .footer-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
 .footer-links a{color:var(--accent2);text-decoration:none;font-weight:650}
 .footer-links a:hover,.footer-links a:focus{text-decoration:underline;text-underline-offset:3px}
+
+
+/* Contrast Checker feature walkthrough */
+.cc-tutorial{padding-top:18px}
+.cc-intro{max-width:850px;color:var(--muted);font-size:1.08rem;margin:0 0 30px}
+.cc-tutorial-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(260px,.75fr);gap:28px;align-items:start;padding:34px 0;border-top:1px solid var(--line)}
+.cc-tutorial-row-reverse .cc-tutorial-copy{order:2}
+.cc-tutorial-row-reverse .cc-shot{order:1}
+.cc-tutorial-copy h3{font-size:1.45rem;margin:8px 0 12px}
+.cc-tutorial-copy p,.cc-tutorial-copy li{color:#d6dce2}
+.cc-tutorial-copy li{margin-bottom:.45rem}
+.cc-tutorial-copy ol,.cc-tutorial-copy ul{padding-left:1.25rem}
+.cc-shot{margin:0;background:#0b0e12;border:1px solid var(--line);border-radius:18px;padding:12px;max-width:440px;justify-self:center}
+.cc-shot img{width:100%;height:auto;max-height:780px;object-fit:contain;border-radius:10px}
+.cc-shot figcaption{font-size:.88rem;line-height:1.5;color:var(--muted);padding:12px 5px 3px}
+@media(max-width:760px){.cc-tutorial-row{grid-template-columns:1fr}.cc-tutorial-row-reverse .cc-tutorial-copy,.cc-tutorial-row-reverse .cc-shot{order:initial}.cc-shot{max-width:440px;width:100%}}
