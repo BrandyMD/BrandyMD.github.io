@@ -19,7 +19,7 @@
 
   <div class="app-container">
     <header>
-      <h1>Contrast Checker</h1>
+      <h2 class="app-heading">Contrast Checker</h2>
       <p class="subtitle">WCAG 2.1 Accessibility Tool</p>
     </header>
 
@@ -249,6 +249,74 @@
       </div>
     </div>
   </div>
+
+
+  <section class="web-guide" aria-labelledby="web-guide-title">
+    <div class="web-guide-inner">
+      <p class="web-guide-kicker">Practical walkthrough</p>
+      <h2 id="web-guide-title">How to use Contrast Checker in your browser</h2>
+      <p class="web-guide-lede">The online version brings the same core jobs together: sample a pixel, explore image-based palettes, collect reusable colors, and test a text/background pair. The sections below explain what each control is for and how to keep your work.</p>
+
+      <section class="web-guide-step">
+        <h3>1. Upload an image to start sampling and palette generation</h3>
+        <p>Select <strong>Upload Screenshot to Sample Colors</strong> and choose an image from your computer. The image appears in the sampling area, and the tool automatically generates its first set of palettes. You can use a screenshot of a website, an app screen, a photograph, an illustration, or another image with colors you want to reuse.</p>
+        <p>For one specific shade, use the image itself as a pixel sampler. For a broader starting point, open <strong>Palette Tools</strong> to compare the generated variations.</p>
+      </section>
+
+      <section class="web-guide-step">
+        <h3>2. Choose whether the sampled pixel is text or background</h3>
+        <p>Use the <strong>Text</strong> and <strong>Background</strong> target buttons above the image. Click the part of the image you want to sample. Its HEX value updates in the matching color field, and the active target switches to the other field so you can sample the second half of the pair.</p>
+        <p>For a website mockup, for example, sample the lettering as Text and the area behind it as Background. If the screenshot contains gradients or shadows, sample the exact region where the text will sit rather than a nearby decorative area.</p>
+      </section>
+
+      <section class="web-guide-step">
+        <h3>3. Choose colors from more than one source</h3>
+        <p>Click either color swatch or HEX field to open its color selector. You can use the built-in Designer Palette, colors extracted from the uploaded screenshot, your saved <strong>My Designer Colors</strong>, recently used colors, or a custom color picker with a HEX input.</p>
+        <p>Choose <strong>+ Save</strong> beside a screenshot or recent color to keep that individual value in My Designer Colors. You can also save the current selected color from the bottom of the selector. These are saved color values, not full palettes.</p>
+      </section>
+
+      <section class="web-guide-step">
+        <h3>4. Generate, remix, and save image palettes</h3>
+        <p>Open <strong>Palette Tools</strong> to see three generated variations: Dominant, Balanced, and Accent. Each contains six colors. Tap a swatch to apply it to the currently selected Text or Background field, use <strong>+ My Colors</strong> to save one color, or choose <strong>Save Palette</strong> to keep the full six-color combination under a name.</p>
+        <p><strong>Remix</strong> creates another set of variations from the image you already loaded. It is a way to explore alternatives, not a guarantee that every new combination will meet a particular brand, design, or accessibility requirement. Check the actual colors before using them.</p>
+      </section>
+
+      <section class="web-guide-step">
+        <h3>5. Create a custom palette from your saved colors</h3>
+        <p>In the color selector, choose <strong>Create Custom Palette</strong>. First save at least two colors to My Designer Colors. Then give the palette a name, select between two and twelve colors, and use the arrow controls to arrange their order. Save it to add it to Saved Palettes.</p>
+        <p>Custom palettes can be edited later. Saved palette cards also let you rename or delete a palette and export a palette image. The exported image is useful for sharing or dropping into a design document; it is not the same as a backup file.</p>
+      </section>
+
+      <section class="web-guide-step">
+        <h3>6. Read the contrast result and use the live preview</h3>
+        <p>The ratio updates when either color changes. The result badges show these text thresholds:</p>
+        <ul>
+          <li><strong>AA Normal:</strong> 4.5:1 or higher.</li>
+          <li><strong>AA Large:</strong> 3:1 or higher.</li>
+          <li><strong>AAA Normal:</strong> 7:1 or higher.</li>
+          <li><strong>AAA Large:</strong> 4.5:1 or higher.</li>
+        </ul>
+        <p>The Live Preview applies your selected foreground and background colors to sample heading text, body text, and a button. If the ratio is below 7:1, the Auto-Fix control can attempt to adjust the colors toward an AAA normal-text pass. Review the resulting colors yourself: an automatic contrast adjustment may change the appearance you intended, and contrast checking does not replace testing the full interface.</p>
+      </section>
+
+      <section class="web-guide-step web-guide-storage">
+        <h3>7. Keep your saved work when you change devices</h3>
+        <p><strong>Saved palettes and My Designer Colors are stored in this browser.</strong> They do not automatically sync to your Android app, another browser, or another computer. Clearing this site's browser data can remove locally stored items, so make a backup before clearing browser storage or switching devices.</p>
+        <ol>
+          <li>Open <strong>Palette Tools</strong> and find the Saved Palettes area.</li>
+          <li>Choose <strong>Backup All</strong> to download a JSON file containing your saved palettes and Designer Colors.</li>
+          <li>On the destination device, open Contrast Checker and choose <strong>Import Backup</strong>.</li>
+          <li>Select the JSON file you saved. The imported palettes and colors are added to the destination's existing collection.</li>
+        </ol>
+        <p>Use <strong>Export Image</strong> when you want a visual palette graphic. Use <strong>Backup All</strong> when you want data that can be imported again.</p>
+        <a href="/guides/transfer-color-palettes/">Read the complete phone-to-computer palette transfer guide</a>
+      </section>
+
+      <div class="web-guide-note">
+        <strong>Tip:</strong> If you only need one HEX value, you do not need to save a palette. Upload the image, select the target, tap the pixel, and copy the value from the color field. Use Palette Tools when you want to explore or preserve a group of colors.
+      </div>
+    </div>
+  </section>
 
   <footer class="web-app-footer"><a href="/contrast-checker/">About Contrast Checker</a><span>·</span><a href="/guides/transfer-color-palettes/">Move palettes between devices</a><span>·</span><a href="/about/">About</a><span>·</span><a href="/privacy-policy/">Privacy Policy</a><span>·</span><a href="https://github.com/BrandyMD" target="_blank" rel="noopener noreferrer">Contact</a></footer>
   <script src="app.js"></script>
