@@ -93,3 +93,5 @@ section{padding:34px 0 64px}
 .article-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 28px;color:var(--muted);font-size:.9rem}
 .article-meta a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .article-meta time{white-space:nowrap}
+
+.actions.centered-actions{justify-content:center}
