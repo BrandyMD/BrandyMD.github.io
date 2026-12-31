@@ -88,3 +88,8 @@ section{padding:34px 0 64px}
 .cc-shot img{width:100%;height:auto;max-height:780px;object-fit:contain;border-radius:10px}
 .cc-shot figcaption{font-size:.88rem;line-height:1.5;color:var(--muted);padding:12px 5px 3px}
 @media(max-width:760px){.cc-tutorial-row{grid-template-columns:1fr}.cc-tutorial-row-reverse .cc-tutorial-copy,.cc-tutorial-row-reverse .cc-shot{order:initial}.cc-shot{max-width:440px;width:100%}}
+
+
+.article-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 28px;color:var(--muted);font-size:.9rem}
+.article-meta a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.article-meta time{white-space:nowrap}
