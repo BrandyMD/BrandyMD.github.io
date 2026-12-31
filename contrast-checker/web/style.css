@@ -980,3 +980,20 @@ body.web-app-page #color-modal .modal-content { max-height: calc(100vh - 48px); 
   body.web-app-page { padding-top: 32px; }
   body.web-app-page .app-container { max-width: 760px; }
 }
+
+
+/* Online tool usage guide */
+.web-guide{padding:42px 20px 70px;background:#10151b;color:#f5f7fa}
+.web-guide-inner{max-width:900px;margin:0 auto}
+.web-guide-kicker{color:#9bbcfb;text-transform:uppercase;font-size:.78rem;font-weight:800;letter-spacing:.12em;margin:0 0 8px}
+.web-guide h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:0 0 14px}
+.web-guide-lede{font-size:1.08rem;color:#c5ccd5;max-width:780px;margin:0 0 30px}
+.web-guide-step{border-top:1px solid #303945;padding:22px 0}
+.web-guide-step h3{font-size:1.25rem;margin:0 0 10px;color:#fff}
+.web-guide-step p,.web-guide-step li{color:#d0d6df;line-height:1.7}
+.web-guide-step ul,.web-guide-step ol{padding-left:1.35rem}
+.web-guide-step li{margin:.35rem 0}
+.web-guide-step a{color:#a9c8ff;font-weight:700}
+.web-guide-note{margin-top:24px;padding:18px 20px;border-left:4px solid #4778c7;border-radius:10px;background:#1b2430;color:#e4eaf2;line-height:1.7}
+.app-container header .app-heading{font-size:2rem;line-height:1.2;margin:.2rem 0}
+@media(max-width:600px){.web-guide{padding:34px 16px 52px}.web-guide-step{padding:19px 0}}
