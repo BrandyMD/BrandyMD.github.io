@@ -1,4 +1,4 @@
-# BrandyMD GitHub Pages — FINAL (GA4 native outbound click tracking)
+# BrandyMD GitHub Pages: FINAL (GA4 native outbound click tracking)
 
 Upload the CONTENTS of this ZIP to the root of your `BrandyMD.github.io` repository and commit to `main`.
 
